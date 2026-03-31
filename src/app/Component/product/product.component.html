@@ -1,0 +1,110 @@
+<div class="container mt-4">
+
+    <!-- HEADER -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="fw-bold">🛒 Produits</h2>
+            <small class="text-muted">Gestion des produits</small>
+        </div>
+
+        <button class="btn btn-primary" routerLink="/productform">
+            ➕ Ajouter produit
+        </button>
+    </div>
+
+    <!-- LOADING -->
+    <div *ngIf="loading" class="text-center">
+        <div class="spinner-border text-primary"></div>
+    </div>
+
+    <!-- TABLE -->
+    <div *ngIf="!loading" class="card shadow-sm">
+        <div class="card-body table-responsive">
+            <table class="table table-hover align-middle">
+
+                <thead class="table-dark">
+                    <tr>
+                        <th>#</th>
+                        <th>Produit</th>
+                        <th>Catégorie</th>
+                        <th>Prix</th>
+                        <th>Stock</th>
+                        <th>Statut</th>
+                        <th>Date</th>
+                        <th class="text-end">Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    <!-- EMPTY : ✅ placé AVANT *ngFor pour éviter conflit -->
+                    <tr *ngIf="products.length === 0">
+                        <td colspan="8" class="text-center text-muted py-3">
+                            Aucun produit disponible
+                        </td>
+                    </tr>
+
+                    <tr *ngFor="let p of products;">
+
+                        <td>{{ p.id }}</td>
+
+                        <td class="fw-semibold">
+                            {{ p.name }}
+                            <br>
+                            <small class="text-muted">{{ p.description }}</small>
+                        </td>
+
+                        <td>
+                            <!-- ✅ text-dark ajouté pour lisibilité sur badge bg-info -->
+                            <span class="badge bg-info text-dark">
+                                {{ p.categoryName }}
+                            </span>
+                        </td>
+
+                        <td class="fw-bold text-success">
+                            {{ p.price | number:'1.0-0' }} FCFA
+                        </td>
+
+                        <td>
+                            <span [class]="p.stock > 0 ? 'badge bg-success' : 'badge bg-danger'">
+                                {{ p.stock }}
+                            </span>
+                        </td>
+
+                        <td>
+                            <span [class]="p.active ? 'badge bg-success' : 'badge bg-secondary'">
+                                {{ p.active ? 'Actif' : 'Inactif' }}
+                            </span>
+                        </td>
+
+                        <td>
+                            <!-- ✅ date pipe pour formater correctement -->
+                            {{ p.createdAt | date:'dd/MM/yyyy' }}
+                        </td>
+
+                        <td class="text-end">
+
+                            <!-- ✅ type="button" sur tous les boutons pour éviter submit accidentel -->
+                            <button type="button" class="btn btn-sm btn-outline-info me-2">
+                                👁️
+                            </button>
+
+                            <button type="button" class="btn btn-sm btn-outline-warning me-2"
+                                [routerLink]="['/modifierprod', p.id]">
+                                ✏️
+                            </button>
+
+                            <button type="button" class="btn btn-sm btn-outline-danger">
+                                🗑️
+                            </button>
+
+                        </td>
+
+                    </tr>
+
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</div>

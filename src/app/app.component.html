@@ -1,0 +1,89 @@
+<!-- app.component.html -->
+<nav class="navbar px-4">
+  <div class="nav-inner">
+
+    <!-- LOGO -->
+    <a class="brand" routerLink="/home">
+      <div class="brand-icon">🛍</div>
+      <span>Ecommerce</span>
+    </a>
+
+    <!-- LIENS -->
+    <div class="nav-links">
+      <a routerLink="/home" routerLinkActive="active" class="nav-link">🏠 Accueil</a>
+      <a routerLink="/category" routerLinkActive="active" class="nav-link">Catégories</a>
+      <a routerLink="/product" routerLinkActive="active" class="nav-link">Produits</a>
+      <a routerLink="/login" routerLinkActive="active" class="nav-link">Login</a>
+      <a routerLink="/register" routerLinkActive="active" class="nav-link">Register</a>
+    </div>
+
+    <!-- DROITE -->
+    <div class="nav-right">
+
+      <!-- RECHERCHE -->
+      <div class="search-box">
+        <span>🔍</span>
+        <input type="text" placeholder="Rechercher...">
+      </div>
+
+      <!-- PANIER avec popup -->
+      <div class="cart-wrap" (clickOutside)="closeCart()">
+        <button class="cart-btn" (click)="toggleCart()">
+          🛒 Panier
+          <span class="cart-badge">{{ cartItems.length }}</span>
+        </button>
+
+        <div class="cart-popup" [class.open]="cartOpen">
+          <div class="popup-head">
+            <span>Mon panier</span>
+            <small>{{ cartItems.length }} article(s)</small>
+          </div>
+
+          <div class="cart-items">
+            <ng-container *ngIf="cartItems.length > 0; else emptyCart">
+              <div class="cart-item" *ngFor="let item of cartItems">
+                <div class="item-img">{{ item.emoji }}</div>
+                <div class="item-info">
+                  <div class="item-name">{{ item.name }}</div>
+                  <div class="item-qty">Qté : {{ item.qty }}</div>
+                </div>
+                <span class="item-price">€{{ (item.price * item.qty).toFixed(2) }}</span>
+                <button class="remove-btn" (click)="removeItem(item.id)">✕</button>
+              </div>
+            </ng-container>
+            <ng-template #emptyCart>
+              <div class="cart-empty">Votre panier est vide</div>
+            </ng-template>
+          </div>
+
+          <div class="popup-footer" *ngIf="cartItems.length > 0">
+            <div class="total-row">
+              <span class="total-label">Total</span>
+              <span class="total-amount">€{{ total }}</span>
+            </div>
+            <button class="checkout-btn" routerLink="/cart">Passer la commande →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- USER -->
+      <div class="dropdown">
+        <button class="user-btn dropdown-toggle" data-bs-toggle="dropdown">
+          <div class="avatar">AD</div>
+          Admin
+        </button>
+        <ul class="dropdown-menu dropdown-menu-end shadow">
+          <li><a class="dropdown-item">👤 Profil</a></li>
+          <li><a class="dropdown-item">⚙️ Paramètres</a></li>
+          <li><hr class="dropdown-divider"></li>
+          <li><a class="dropdown-item text-danger">🚪 Déconnexion</a></li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</nav>
+
+<div class="container mt-4">
+  <router-outlet></router-outlet>
+</div>

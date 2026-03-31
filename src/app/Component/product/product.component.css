@@ -1,0 +1,57 @@
+.stat-card {
+    padding: 20px;
+    border-radius: 15px;
+    text-align: center;
+    transition: 0.3s;
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+}
+
+.card {
+    border-radius: 15px;
+}
+
+.table tbody tr {
+    transition: all 0.2s ease;
+}
+
+.table tbody tr:hover {
+    background-color: #f8f9fa;
+}
+
+button {
+    border-radius: 8px;
+}
+
+/* Hover ligne */
+.hover-row:hover {
+    background-color: #f8f9fa;
+    transition: 0.3s;
+}
+
+/* Card style */
+.card {
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-3px);
+}
+
+/* Boutons */
+.btn {
+    border-radius: 10px;
+}
+
+/* Input */
+input.form-control {
+    border: none;
+}
+
+/* Badge */
+.badge {
+    padding: 6px 10px;
+    font-size: 0.8rem;
+}

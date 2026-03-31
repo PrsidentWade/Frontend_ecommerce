@@ -1,0 +1,13 @@
+body {
+    background: #f5f7fa;
+}
+
+.card {
+    max-width: 500px;
+    margin: auto;
+}
+
+input:focus {
+    box-shadow: none !important;
+    border-color: #0d6efd;
+}

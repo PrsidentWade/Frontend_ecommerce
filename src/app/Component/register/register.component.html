@@ -1,0 +1,97 @@
+<div class="login-wrapper">
+
+    <div class="login-card">
+
+        <!-- HEADER -->
+        <div class="login-header">
+            <div class="logo-mark">
+                <div class="logo-inner"></div>
+            </div>
+
+            <h2 class="login-title">Create Account</h2>
+            <p class="login-subtitle">Join us today</p>
+        </div>
+
+        <!-- FORM -->
+        <form [formGroup]="registerForm" (ngSubmit)="onSubmit()" class="login-form">
+
+            <!-- FIRST NAME -->
+            <div class="field-group">
+                <label class="field-label">First Name</label>
+
+                <div class="input-wrapper"
+                    [ngClass]="{'input-error': registerForm.get('firstName')?.invalid && registerForm.get('firstName')?.touched}">
+
+                    <input type="text" class="field-input" formControlName="firstName" placeholder="Abdoulaye">
+                </div>
+
+                <span class="field-error"
+                    *ngIf="registerForm.get('firstName')?.invalid && registerForm.get('firstName')?.touched">
+                    First name is required
+                </span>
+            </div>
+
+            <!-- LAST NAME -->
+            <div class="field-group">
+                <label class="field-label">Last Name</label>
+
+                <div class="input-wrapper"
+                    [ngClass]="{'input-error': registerForm.get('lastName')?.invalid && registerForm.get('lastName')?.touched}">
+
+                    <input type="text" class="field-input" formControlName="lastName" placeholder="Wade">
+                </div>
+
+                <span class="field-error"
+                    *ngIf="registerForm.get('lastName')?.invalid && registerForm.get('lastName')?.touched">
+                    Last name is required
+                </span>
+            </div>
+
+            <!-- EMAIL -->
+            <div class="field-group">
+                <label class="field-label">Email</label>
+
+                <div class="input-wrapper"
+                    [ngClass]="{'input-error': registerForm.get('email')?.invalid && registerForm.get('email')?.touched}">
+
+                    <input type="email" class="field-input" formControlName="email" placeholder="example@email.com">
+                </div>
+
+                <span class="field-error"
+                    *ngIf="registerForm.get('email')?.invalid && registerForm.get('email')?.touched">
+                    Invalid email
+                </span>
+            </div>
+
+            <!-- PASSWORD -->
+            <div class="field-group">
+                <label class="field-label">Password</label>
+
+                <div class="input-wrapper"
+                    [ngClass]="{'input-error': registerForm.get('password')?.invalid && registerForm.get('password')?.touched}">
+
+                    <input type="password" class="field-input" formControlName="password" placeholder="********">
+                </div>
+
+                <span class="field-error"
+                    *ngIf="registerForm.get('password')?.invalid && registerForm.get('password')?.touched">
+                    Password is required
+                </span>
+            </div>
+
+            <!-- BUTTON -->
+            <button type="submit" class="btn-submit" [disabled]="registerForm.invalid">
+                Register
+            </button>
+
+        </form>
+
+        <!-- FOOTER -->
+        <div class="login-footer">
+            Already have an account ?
+            <a routerLink="/login" class="footer-link">Login</a>
+        </div>
+
+    </div>
+
+</div>
